@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root,
+  html[data-kod-theme="default"] {
+    --kl-bg: #081520;
+    --kl-surface: #0D1E2C;
+    --kl-surface-alt: #132A3C;
+    --kl-border: #1C374B;
+    --kl-border-hover: #2A516D;
+    --kl-accent: #22C55E;
+    --kl-accent-text: #4ADE80;
+    --kl-accent-ink: #052E16;
+  }
+
+  html[data-kod-theme="cyber_cyan"] {
+    --kl-bg: #081321;
+    --kl-surface: #0E1D31;
+    --kl-surface-alt: #162B47;
+    --kl-border: #203C60;
+    --kl-border-hover: #2F578A;
+    --kl-accent: #38BDF8;
+    --kl-accent-text: #7DD3FC;
+    --kl-accent-ink: #082F49;
+  }
+
+  html[data-kod-theme="champion_gold"] {
+    --kl-bg: #13100A;
+    --kl-surface: #1C170E;
+    --kl-surface-alt: #282013;
+    --kl-border: #3B301C;
+    --kl-border-hover: #5C4928;
+    --kl-accent: #EAB308;
+    --kl-accent-text: #FACC15;
+    --kl-accent-ink: #1C1404;
+  }
+
+  html[data-kod-theme="champion_obsidian"] {
+    --kl-bg: #0B0D10;
+    --kl-surface: #12151A;
+    --kl-surface-alt: #1A1F27;
+    --kl-border: #262D38;
+    --kl-border-hover: #3B4656;
+    --kl-accent: #10B981;
+    --kl-accent-text: #34D399;
+    --kl-accent-ink: #042F2E;
+  }
+
+  html {
+    background-color: var(--kl-bg);
+    color: #F1F5F9;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--kl-bg);
+    color: #F1F5F9;
+    margin: 0;
+    min-height: 100vh;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Clean custom scrollbars tied to active theme */
+.kod-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.kod-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.kod-scroll::-webkit-scrollbar-thumb {
+  background: var(--kl-border);
+  border-radius: 4px;
+}
+.kod-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--kl-border-hover);
+}

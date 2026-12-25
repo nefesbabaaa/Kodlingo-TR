@@ -1,0 +1,6 @@
+{
+  "name": "KodLingo",
+  "description": "12 arayüz dili, 195+ ülke forması, can veya enerji sınırı olmayan etkileşimli kodlama öğrenme platformu. 9 kurs ve 810 uygulamalı ders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

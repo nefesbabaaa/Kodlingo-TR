@@ -1,0 +1,57 @@
+appId: com.kodlingo.app
+productName: KodLingo
+copyright: KodLingo
+
+directories:
+  output: release
+
+files:
+  - dist/**/*
+  - electron/main.cjs
+  - package.json
+
+extraMetadata:
+  name: kodlingo
+  version: 1.0.0
+  description: KodLingo - Etkilesimli Turkce Kodlama Pratigi
+  main: electron/main.cjs
+
+win:
+  icon: public/pwa-512x512.png
+  target:
+    - target: portable
+      arch:
+        - x64
+    - target: nsis
+      arch:
+        - x64
+    - target: msi
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-${target}.${ext}
+
+portable:
+  artifactName: ${productName}.exe
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: ${productName}-Kurulum-${version}.exe
+  shortcutName: KodLingo
+
+msi:
+  oneClick: false
+  perMachine: false
+  artifactName: ${productName}-${version}.msi
+  shortcutName: KodLingo
+
+linux:
+  icon: public/pwa-512x512.png
+  category: Education
+  maintainer: KodLingo <destek@kodlingo.app>
+  synopsis: Etkilesimli Turkce kodlama ogrenme uygulamasi
+  target:
+    - target: deb
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-${arch}.${ext}

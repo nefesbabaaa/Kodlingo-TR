@@ -1,0 +1,74 @@
+name: Build Desktop Installers
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-win:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Electron packager
+        run: npm install -D electron electron-builder --no-save
+
+      - name: Build KodLingo web bundle
+        env:
+          ELECTRON_BUILD: 'true'
+        run: npm run build
+
+      - name: Package Windows EXE & MSI
+        run: npx electron-builder --config electron/electron-builder.yml --win
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: KodLingo-Windows-EXE-MSI
+          path: |
+            release/KodLingo.exe
+            release/KodLingo-Kurulum-*.exe
+            release/KodLingo-*.msi
+          if-no-files-found: error
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Electron packager
+        run: npm install -D electron electron-builder --no-save
+
+      - name: Build KodLingo web bundle
+        env:
+          ELECTRON_BUILD: 'true'
+        run: npm run build
+
+      - name: Package Linux DEB
+        run: npx electron-builder --config electron/electron-builder.yml --linux deb
+
+      - name: Upload Linux DEB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KodLingo-Linux-DEB
+          path: release/*.deb
+          if-no-files-found: error

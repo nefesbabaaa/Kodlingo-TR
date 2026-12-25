@@ -1,0 +1,634 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Private learning progress profile for a KodLingo user account, storing XP, streak, completed lesson IDs, and last visited course/lesson so users resume where they left off across devices.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the account owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Display name shown in the account menu."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total earned XP (0 to 1000000)."
+        },
+        "streak": {
+          "type": "integer",
+          "description": "Current daily streak count."
+        },
+        "bestStreak": {
+          "type": "integer",
+          "description": "Highest achieved daily streak."
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10,
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+          "description": "Last completion date in YYYY-MM-DD format or empty string."
+        },
+        "lastCourseId": {
+          "type": "string",
+          "enum": ["python", "javascript", "typescript", "htmlcss", "lua", "luau", "csharp", "gdscript", "cpp"],
+          "maxLength": 20,
+          "description": "Most recently opened course ID."
+        },
+        "lastLessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Most recently opened lesson ID."
+        },
+        "completedIds": {
+          "type": "array",
+          "description": "Bounded list of completed lesson IDs (max 810 lessons)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the progress was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "xp",
+        "streak",
+        "bestStreak",
+        "lastActiveDate",
+        "lastCourseId",
+        "lastLessonId",
+        "completedIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LessonDraft": {
+      "title": "LessonDraft",
+      "description": "Per-lesson saved editor code draft belonging strictly to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the draft owner."
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Target lesson identifier matching the document ID."
+        },
+        "code": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20000,
+          "description": "Saved editor source code draft."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the draft was last saved."
+        }
+      },
+      "required": ["uid", "lessonId", "code", "updatedAt"]
+    },
+    "LeagueEntry": {
+      "title": "LeagueEntry",
+      "description": "Public weekly league leaderboard entry containing no email or PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the participant."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public display name shown in the weekly league."
+        },
+        "leagueId": {
+          "type": "string",
+          "enum": [
+            "bronze",
+            "silver",
+            "gold",
+            "sapphire",
+            "ruby",
+            "emerald",
+            "amethyst",
+            "pearl",
+            "obsidian",
+            "diamond"
+          ],
+          "description": "Current weekly league tier."
+        },
+        "rankId": {
+          "type": "string",
+          "enum": [
+            "iron",
+            "bronze",
+            "silver",
+            "gold",
+            "platinum",
+            "diamond",
+            "ascendant",
+            "immortal",
+            "radiant"
+          ],
+          "description": "Current Valorant-inspired rank crest ID."
+        },
+        "weeklyXp": {
+          "type": "integer",
+          "description": "XP earned during the current ISO UTC week (0 to 100000)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the league entry was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "leagueId", "rankId", "weeklyXp", "updatedAt"]
+    },
+    "FriendCode": {
+      "title": "FriendCode",
+      "description": "Public lookup record mapping a short unique friend code to a user's UID and non-PII profile card (no email).",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]+$",
+          "description": "Unique uppercase alphanumeric friend code."
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name shown when someone looks up this friend code."
+        },
+        "countryCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4,
+          "pattern": "^[A-Z]{2,4}$",
+          "description": "ISO country code for flag display."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile sync."
+        }
+      },
+      "required": ["code", "uid", "displayName", "countryCode", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Mutual friendship edge between two users. Starts as pending and becomes accepted when approved by the receiver; deleting removes/cancels the friendship.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 260,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Deterministic sorted pair ID (uidA__uidB)."
+        },
+        "fromUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Sender Firebase Auth UID."
+        },
+        "fromName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Sender display name."
+        },
+        "fromCountry": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4,
+          "pattern": "^[A-Z]{2,4}$",
+          "description": "Sender country code."
+        },
+        "toUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Receiver Firebase Auth UID."
+        },
+        "toName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Receiver display name."
+        },
+        "toCountry": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4,
+          "pattern": "^[A-Z]{2,4}$",
+          "description": "Receiver country code."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted"],
+          "description": "Friendship status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "fromUid",
+        "fromName",
+        "fromCountry",
+        "toUid",
+        "toName",
+        "toCountry",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CoopRoom": {
+      "title": "CoopRoom",
+      "description": "Collaborative game coding room where up to 6 friends edit and run an HTML5 Canvas game together in real time.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]+$",
+          "description": "Unique shareable room code matching document ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Collaborative game project title."
+        },
+        "baseProjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Starter template project ID."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Creator Firebase Auth UID."
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Creator display name."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list of up to 6 collaborator UIDs."
+        },
+        "code": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 25000,
+          "description": "Shared HTML5 Canvas game JavaScript code."
+        },
+        "canvasWidth": {
+          "type": "integer",
+          "description": "Game canvas width (320 to 960)."
+        },
+        "canvasHeight": {
+          "type": "integer",
+          "description": "Game canvas height (240 to 720)."
+        },
+        "lastEditorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the collaborator who saved the latest code edit."
+        },
+        "lastEditorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the last editor."
+        },
+        "version": {
+          "type": "integer",
+          "description": "Monotonically increasing revision counter."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "roomId",
+        "title",
+        "baseProjectId",
+        "ownerUid",
+        "ownerName",
+        "memberUids",
+        "code",
+        "canvasWidth",
+        "canvasHeight",
+        "lastEditorUid",
+        "lastEditorName",
+        "version",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CoopRoomMember": {
+      "title": "CoopRoomMember",
+      "description": "Presence and display metadata for a collaborator inside a CoopRoom.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Member Firebase Auth UID."
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]+$",
+          "description": "Parent room ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Member display name."
+        },
+        "countryCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4,
+          "pattern": "^[A-Z]{2,4}$",
+          "description": "Member flag country code."
+        },
+        "lastActiveAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last active heartbeat timestamp."
+        }
+      },
+      "required": ["uid", "roomId", "displayName", "countryCode", "lastActiveAt"]
+    },
+    "CoopRoomMessage": {
+      "title": "CoopRoomMessage",
+      "description": "Immutable chat message sent between collaborators inside a CoopRoom.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Message ID matching document ID."
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]+$",
+          "description": "Parent room ID."
+        },
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Sender Firebase Auth UID."
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Sender display name."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Chat message body."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when sent."
+        }
+      },
+      "required": ["id", "roomId", "senderUid", "senderName", "text", "createdAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Friend-visible public profile snapshot containing zero PII (no email). Readable only by the owner or accepted friends.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name shown on the profile card."
+        },
+        "friendCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]+$",
+          "description": "Shareable friend code."
+        },
+        "countryCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4,
+          "pattern": "^[A-Z]{2,4}$",
+          "description": "ISO country code for flag & jersey."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total XP (0 to 1000000)."
+        },
+        "streak": {
+          "type": "integer",
+          "description": "Current daily streak."
+        },
+        "bestStreak": {
+          "type": "integer",
+          "description": "Highest achieved daily streak."
+        },
+        "completedLessonsCount": {
+          "type": "integer",
+          "description": "Number of completed curriculum lessons (0 to 810)."
+        },
+        "completedGamesCount": {
+          "type": "integer",
+          "description": "Number of completed Game Lab projects (0 to 50)."
+        },
+        "rankId": {
+          "type": "string",
+          "enum": ["iron", "bronze", "silver", "gold", "platinum", "diamond", "ascendant", "immortal", "radiant"],
+          "description": "Current rank crest ID."
+        },
+        "leagueId": {
+          "type": "string",
+          "enum": ["bronze", "silver", "gold", "sapphire", "ruby", "emerald", "amethyst", "pearl", "obsidian", "diamond"],
+          "description": "Current league tier ID."
+        },
+        "hatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$",
+          "description": "Equipped mascot hat ID."
+        },
+        "outfitId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$",
+          "description": "Equipped mascot outfit ID."
+        },
+        "championWins": {
+          "type": "integer",
+          "description": "Total Champions League titles won."
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Optional short player bio."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile sync."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "friendCode",
+        "countryCode",
+        "xp",
+        "streak",
+        "bestStreak",
+        "completedLessonsCount",
+        "completedGamesCount",
+        "rankId",
+        "leagueId",
+        "hatId",
+        "outfitId",
+        "championWins",
+        "bio",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "Owner-only progress profile document storing XP, streak, completed lesson IDs, and resume pointer."
+    },
+    "/users/{userId}/drafts/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonDraft" },
+      "description": "Owner-only per-lesson code draft subcollection."
+    },
+    "/leagues/{weekId}/entries/{userId}": {
+      "schema": { "$ref": "#/entities/LeagueEntry" },
+      "description": "Weekly league leaderboard entries readable by signed-in users and writable strictly by their owner."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Non-PII public profile card readable only by the owner or accepted friends."
+    },
+    "/friendCodes/{code}": {
+      "schema": { "$ref": "#/entities/FriendCode" },
+      "description": "Exact-lookup friend code registry (get allowed to verified users, list disabled)."
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Mutual friend requests and accepted friendships readable and deletable only by the two participants."
+    },
+    "/coopRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/CoopRoom" },
+      "description": "Collaborative game rooms readable by members (or exact room-code lookup for joining), listable only by members."
+    },
+    "/coopRooms/{roomId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/CoopRoomMember" },
+      "description": "Collaborator presence docs gated by parent room membership."
+    },
+    "/coopRooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/CoopRoomMessage" },
+      "description": "Real-time room chat messages gated by parent room membership."
+    }
+  }
+}
